@@ -1,0 +1,555 @@
+openapi: 3.0.3
+
+info:
+  title: TodoCamisetas API RESTful
+  version: 1.0.0
+  description: >
+    API RESTful desarrollada en PHP puro para la empresa TodoCamisetas.
+    Permite gestionar camisetas, clientes B2B, tallas, relación entre camisetas y tallas,
+    además de calcular el precio final de una camiseta según el cliente consultado.
+
+servers:
+  - url: http://localhost:8000
+    description: Servidor local Docker
+
+tags:
+  - name: Estado API
+    description: Verificación del funcionamiento general de la API
+  - name: Camisetas
+    description: CRUD de camisetas
+  - name: Clientes
+    description: CRUD de clientes B2B
+  - name: Tallas
+    description: CRUD de tallas
+  - name: Camisetas - Tallas
+    description: Relación muchos a muchos entre camisetas y tallas
+  - name: Precios
+    description: Cálculo de precio final según cliente
+
+paths:
+  /:
+    get:
+      tags:
+        - Estado API
+      summary: Verificar funcionamiento de la API
+      responses:
+        "200":
+          description: API funcionando correctamente
+
+  /api/camisetas:
+    get:
+      tags:
+        - Camisetas
+      summary: Listar camisetas
+      responses:
+        "200":
+          description: Lista de camisetas obtenida correctamente
+
+    post:
+      tags:
+        - Camisetas
+      summary: Crear camiseta
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CamisetaRequest"
+            example:
+              titulo: "Camiseta Local 2026 - Universidad de Chile"
+              club: "Universidad de Chile"
+              pais: "Chile"
+              tipo: "Local"
+              color: "Azul"
+              precio: 43000
+              detalles: "Modelo local temporada 2026"
+              sku: "UCH2026L"
+      responses:
+        "201":
+          description: Camiseta creada correctamente
+        "400":
+          description: Datos inválidos
+        "409":
+          description: SKU duplicado
+
+  /api/camisetas/{id}:
+    get:
+      tags:
+        - Camisetas
+      summary: Obtener camiseta por ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: ID de la camiseta
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Camiseta encontrada
+        "404":
+          description: Camiseta no encontrada
+
+    put:
+      tags:
+        - Camisetas
+      summary: Actualizar camiseta
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: ID de la camiseta
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CamisetaRequest"
+            example:
+              titulo: "Camiseta Local 2026 - Universidad de Chile Actualizada"
+              club: "Universidad de Chile"
+              pais: "Chile"
+              tipo: "Local"
+              color: "Azul intenso"
+              precio: 46000
+              detalles: "Modelo actualizado"
+              sku: "UCH2026L"
+      responses:
+        "200":
+          description: Camiseta actualizada correctamente
+        "400":
+          description: Datos inválidos
+        "404":
+          description: Camiseta no encontrada
+        "409":
+          description: SKU duplicado
+
+    delete:
+      tags:
+        - Camisetas
+      summary: Eliminar camiseta
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: ID de la camiseta
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Camiseta eliminada correctamente
+        "404":
+          description: Camiseta no encontrada
+
+  /api/clientes:
+    get:
+      tags:
+        - Clientes
+      summary: Listar clientes
+      responses:
+        "200":
+          description: Lista de clientes obtenida correctamente
+
+    post:
+      tags:
+        - Clientes
+      summary: Crear cliente
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ClienteRequest"
+            example:
+              nombre_comercial: "Deportes Sur"
+              rut: "77111222-3"
+              direccion: "Puerto Montt, Región de Los Lagos"
+              categoria: "Regular"
+              contacto_nombre: "Felipe Vargas"
+              contacto_correo: "compras@deportessur.cl"
+              porcentaje_oferta: 0
+      responses:
+        "201":
+          description: Cliente creado correctamente
+        "400":
+          description: Datos inválidos
+        "409":
+          description: RUT duplicado
+
+  /api/clientes/{id}:
+    get:
+      tags:
+        - Clientes
+      summary: Obtener cliente por ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: ID del cliente
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Cliente encontrado
+        "404":
+          description: Cliente no encontrado
+
+    put:
+      tags:
+        - Clientes
+      summary: Actualizar cliente
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: ID del cliente
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ClienteRequest"
+            example:
+              nombre_comercial: "Deportes Sur Actualizado"
+              rut: "77111222-3"
+              direccion: "Puerto Montt, Región de Los Lagos"
+              categoria: "Preferencial"
+              contacto_nombre: "Felipe Vargas"
+              contacto_correo: "felipe@deportessur.cl"
+              porcentaje_oferta: 8
+      responses:
+        "200":
+          description: Cliente actualizado correctamente
+        "400":
+          description: Datos inválidos
+        "404":
+          description: Cliente no encontrado
+        "409":
+          description: RUT duplicado
+
+    delete:
+      tags:
+        - Clientes
+      summary: Eliminar cliente
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: ID del cliente
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Cliente eliminado correctamente
+        "404":
+          description: Cliente no encontrado
+        "409":
+          description: No se puede eliminar porque tiene ofertas asociadas
+
+  /api/tallas:
+    get:
+      tags:
+        - Tallas
+      summary: Listar tallas
+      responses:
+        "200":
+          description: Lista de tallas obtenida correctamente
+
+    post:
+      tags:
+        - Tallas
+      summary: Crear talla
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TallaRequest"
+            example:
+              nombre: "3XL"
+      responses:
+        "201":
+          description: Talla creada correctamente
+        "400":
+          description: Datos inválidos
+        "409":
+          description: Talla duplicada
+
+  /api/tallas/{id}:
+    get:
+      tags:
+        - Tallas
+      summary: Obtener talla por ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: ID de la talla
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Talla encontrada
+        "404":
+          description: Talla no encontrada
+
+    put:
+      tags:
+        - Tallas
+      summary: Actualizar talla
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: ID de la talla
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TallaRequest"
+            example:
+              nombre: "4XL"
+      responses:
+        "200":
+          description: Talla actualizada correctamente
+        "400":
+          description: Datos inválidos
+        "404":
+          description: Talla no encontrada
+        "409":
+          description: Talla duplicada
+
+    delete:
+      tags:
+        - Tallas
+      summary: Eliminar talla
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: ID de la talla
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Talla eliminada correctamente
+        "404":
+          description: Talla no encontrada
+        "409":
+          description: No se puede eliminar porque está asociada a una camiseta
+
+  /api/camisetas/{id}/tallas:
+    get:
+      tags:
+        - Camisetas - Tallas
+      summary: Listar tallas asociadas a una camiseta
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: ID de la camiseta
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Tallas de la camiseta obtenidas correctamente
+        "404":
+          description: Camiseta no encontrada
+
+    post:
+      tags:
+        - Camisetas - Tallas
+      summary: Asignar talla a camiseta
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: ID de la camiseta
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AsignarTallaRequest"
+            example:
+              talla_id: 2
+              stock: 25
+      responses:
+        "200":
+          description: Talla asignada correctamente
+        "400":
+          description: Datos inválidos
+        "404":
+          description: Camiseta o talla no encontrada
+
+  /api/camisetas/{camiseta_id}/tallas/{talla_id}:
+    delete:
+      tags:
+        - Camisetas - Tallas
+      summary: Quitar talla de camiseta
+      parameters:
+        - name: camiseta_id
+          in: path
+          required: true
+          description: ID de la camiseta
+          schema:
+            type: integer
+        - name: talla_id
+          in: path
+          required: true
+          description: ID de la talla
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Talla quitada correctamente
+        "404":
+          description: Camiseta o talla no encontrada
+
+  /api/camisetas/{id}/precio:
+    get:
+      tags:
+        - Precios
+      summary: Obtener precio final de una camiseta según cliente
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: ID de la camiseta
+          schema:
+            type: integer
+        - name: cliente_id
+          in: query
+          required: true
+          description: ID del cliente que consulta el precio
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Precio final calculado correctamente
+        "400":
+          description: Falta el parámetro cliente_id
+        "404":
+          description: Camiseta o cliente no encontrado
+
+  /api/clientes/{id}/camisetas:
+    get:
+      tags:
+        - Precios
+      summary: Listar camisetas con precio final según cliente
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: ID del cliente
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Lista de camisetas con precio final
+        "404":
+          description: Cliente no encontrado
+
+components:
+  schemas:
+    CamisetaRequest:
+      type: object
+      required:
+        - titulo
+        - club
+        - pais
+        - tipo
+        - color
+        - precio
+        - sku
+      properties:
+        titulo:
+          type: string
+          example: "Camiseta Local 2025 - Selección Chilena"
+        club:
+          type: string
+          example: "Selección Chilena"
+        pais:
+          type: string
+          example: "Chile"
+        tipo:
+          type: string
+          example: "Local"
+        color:
+          type: string
+          example: "Rojo, Azul y Blanco"
+        precio:
+          type: number
+          example: 45000
+        detalles:
+          type: string
+          example: "Edición aniversario 2025"
+        sku:
+          type: string
+          example: "SCL2025L"
+
+    ClienteRequest:
+      type: object
+      required:
+        - nombre_comercial
+        - rut
+        - direccion
+        - categoria
+        - contacto_nombre
+        - contacto_correo
+      properties:
+        nombre_comercial:
+          type: string
+          example: "90minutos"
+        rut:
+          type: string
+          example: "76123456-7"
+        direccion:
+          type: string
+          example: "Providencia, Santiago"
+        categoria:
+          type: string
+          enum:
+            - Regular
+            - Preferencial
+          example: "Preferencial"
+        contacto_nombre:
+          type: string
+          example: "Carlos Rojas"
+        contacto_correo:
+          type: string
+          example: "compras@90minutos.cl"
+        porcentaje_oferta:
+          type: number
+          example: 10
+
+    TallaRequest:
+      type: object
+      required:
+        - nombre
+      properties:
+        nombre:
+          type: string
+          example: "XL"
+
+    AsignarTallaRequest:
+      type: object
+      required:
+        - talla_id
+        - stock
+      properties:
+        talla_id:
+          type: integer
+          example: 2
+        stock:
+          type: integer
+          example: 25

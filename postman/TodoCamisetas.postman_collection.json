@@ -1,0 +1,537 @@
+{
+  "info": {
+    "name": "TodoCamisetas API RESTful",
+    "description": "Colección Postman para consumir la API RESTful en PHP puro del caso TodoCamisetas. Incluye CRUD de camisetas, clientes, tallas, relación camiseta-talla y cálculo de precio final según cliente.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000"
+    }
+  ],
+  "item": [
+    {
+      "name": "Estado API",
+      "item": [
+        {
+          "name": "Verificar API funcionando",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                ""
+              ]
+            },
+            "description": "Verifica que la API esté funcionando correctamente. Respuesta esperada: success true y mensaje de API TodoCamisetas funcionando."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Camisetas",
+      "item": [
+        {
+          "name": "Listar camisetas",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/camisetas",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "camisetas"
+              ]
+            },
+            "description": "Obtiene el listado completo de camisetas registradas en la base de datos."
+          }
+        },
+        {
+          "name": "Ver camiseta por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/camisetas/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "camisetas",
+                "1"
+              ]
+            },
+            "description": "Obtiene una camiseta específica por su ID, incluyendo las tallas asociadas."
+          }
+        },
+        {
+          "name": "Crear camiseta",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Camiseta Local 2026 - Universidad de Chile\",\n  \"club\": \"Universidad de Chile\",\n  \"pais\": \"Chile\",\n  \"tipo\": \"Local\",\n  \"color\": \"Azul\",\n  \"precio\": 43000,\n  \"detalles\": \"Modelo local temporada 2026\",\n  \"sku\": \"UCH2026L\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/camisetas",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "camisetas"
+              ]
+            },
+            "description": "Crea una nueva camiseta. Valida campos obligatorios, precio mayor a 0 y SKU único."
+          }
+        },
+        {
+          "name": "Actualizar camiseta",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Camiseta Local 2026 - Universidad de Chile Actualizada\",\n  \"club\": \"Universidad de Chile\",\n  \"pais\": \"Chile\",\n  \"tipo\": \"Local\",\n  \"color\": \"Azul intenso\",\n  \"precio\": 46000,\n  \"detalles\": \"Modelo actualizado con nuevo precio\",\n  \"sku\": \"UCH2026L\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/camisetas/5",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "camisetas",
+                "5"
+              ]
+            },
+            "description": "Actualiza una camiseta existente. Cambiar el ID según la camiseta creada previamente."
+          }
+        },
+        {
+          "name": "Eliminar camiseta",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/camisetas/5",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "camisetas",
+                "5"
+              ]
+            },
+            "description": "Elimina una camiseta existente. Se recomienda probar con una camiseta creada manualmente."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Clientes",
+      "item": [
+        {
+          "name": "Listar clientes",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/clientes",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "clientes"
+              ]
+            },
+            "description": "Obtiene todos los clientes B2B registrados."
+          }
+        },
+        {
+          "name": "Ver cliente por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/clientes/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "clientes",
+                "1"
+              ]
+            },
+            "description": "Obtiene un cliente específico por ID."
+          }
+        },
+        {
+          "name": "Crear cliente",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre_comercial\": \"Deportes Sur\",\n  \"rut\": \"77111222-3\",\n  \"direccion\": \"Puerto Montt, Región de Los Lagos\",\n  \"categoria\": \"Regular\",\n  \"contacto_nombre\": \"Felipe Vargas\",\n  \"contacto_correo\": \"compras@deportessur.cl\",\n  \"porcentaje_oferta\": 0\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/clientes",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "clientes"
+              ]
+            },
+            "description": "Crea un cliente B2B. Valida categoría Regular o Preferencial, correo válido y RUT único."
+          }
+        },
+        {
+          "name": "Actualizar cliente",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre_comercial\": \"Deportes Sur Actualizado\",\n  \"rut\": \"77111222-3\",\n  \"direccion\": \"Puerto Montt, Región de Los Lagos\",\n  \"categoria\": \"Preferencial\",\n  \"contacto_nombre\": \"Felipe Vargas\",\n  \"contacto_correo\": \"felipe@deportessur.cl\",\n  \"porcentaje_oferta\": 8\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/clientes/3",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "clientes",
+                "3"
+              ]
+            },
+            "description": "Actualiza un cliente existente. Cambiar el ID según el cliente creado previamente."
+          }
+        },
+        {
+          "name": "Eliminar cliente",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/clientes/3",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "clientes",
+                "3"
+              ]
+            },
+            "description": "Elimina un cliente solo si no tiene ofertas asociadas. Si tiene ofertas, devuelve error 409."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Tallas",
+      "item": [
+        {
+          "name": "Listar tallas",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/tallas",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "tallas"
+              ]
+            },
+            "description": "Obtiene todas las tallas registradas."
+          }
+        },
+        {
+          "name": "Ver talla por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/tallas/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "tallas",
+                "1"
+              ]
+            },
+            "description": "Obtiene una talla específica por ID."
+          }
+        },
+        {
+          "name": "Crear talla",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"3XL\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/tallas",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "tallas"
+              ]
+            },
+            "description": "Crea una nueva talla. Valida que el nombre sea obligatorio y único."
+          }
+        },
+        {
+          "name": "Actualizar talla",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"4XL\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/tallas/7",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "tallas",
+                "7"
+              ]
+            },
+            "description": "Actualiza una talla existente. Cambiar el ID según la talla creada previamente."
+          }
+        },
+        {
+          "name": "Eliminar talla",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/tallas/7",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "tallas",
+                "7"
+              ]
+            },
+            "description": "Elimina una talla solo si no está asociada a camisetas. Si está asociada, devuelve error 409."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Camisetas - Tallas",
+      "item": [
+        {
+          "name": "Ver tallas de una camiseta",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/camisetas/1/tallas",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "camisetas",
+                "1",
+                "tallas"
+              ]
+            },
+            "description": "Obtiene las tallas asociadas a una camiseta específica."
+          }
+        },
+        {
+          "name": "Asignar talla a camiseta",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"talla_id\": 2,\n  \"stock\": 25\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/camisetas/1/tallas",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "camisetas",
+                "1",
+                "tallas"
+              ]
+            },
+            "description": "Asocia una talla existente a una camiseta existente. Si la relación ya existe, actualiza el stock."
+          }
+        },
+        {
+          "name": "Quitar talla de camiseta",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/camisetas/1/tallas/2",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "camisetas",
+                "1",
+                "tallas",
+                "2"
+              ]
+            },
+            "description": "Elimina la relación entre una camiseta y una talla específica."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Precios de Oferta",
+      "item": [
+        {
+          "name": "Precio final camiseta cliente Preferencial",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/camisetas/1/precio?cliente_id=1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "camisetas",
+                "1",
+                "precio"
+              ],
+              "query": [
+                {
+                  "key": "cliente_id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Calcula el precio final para el cliente 90minutos. Como es Preferencial y tiene oferta, devuelve precio_final igual a precio_oferta."
+          }
+        },
+        {
+          "name": "Precio final camiseta cliente Regular",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/camisetas/1/precio?cliente_id=2",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "camisetas",
+                "1",
+                "precio"
+              ],
+              "query": [
+                {
+                  "key": "cliente_id",
+                  "value": "2"
+                }
+              ]
+            },
+            "description": "Calcula el precio final para el cliente tdeportes. Como es Regular, devuelve precio_final igual al precio base."
+          }
+        },
+        {
+          "name": "Listar camisetas con precio final por cliente",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/clientes/1/camisetas",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "clientes",
+                "1",
+                "camisetas"
+              ]
+            },
+            "description": "Lista todas las camisetas con precio_final calculado según el cliente consultado."
+          }
+        }
+      ]
+    }
+  ]
+}
